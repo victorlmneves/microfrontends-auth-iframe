@@ -14,13 +14,22 @@ const { data: session, status } = useAuth()
 // Sync auth to iframe
 const syncAuthToIframe = () => {
     if (iframeRef.value?.contentWindow && status.value === 'authenticated' && session.value) {
+        // Extract only serializable fields
+        const safeSession = {
+            token: (session.value as any).accessToken,
+            user: session.value.user
+                ? {
+                    name: session.value.user.name,
+                    email: session.value.user.email,
+                    image: session.value.user.image,
+                }
+                : null,
+        }
+
         iframeRef.value.contentWindow.postMessage(
             {
                 type: 'auth:sync',
-                payload: {
-                    token: (session.value as any).accessToken,
-                    user: session.value.user,
-                },
+                payload: safeSession,
             },
             'http://localhost:3002'
         )

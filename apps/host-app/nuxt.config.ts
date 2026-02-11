@@ -2,6 +2,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 const sidebaseConfig = {
     isEnabled: true,
+    baseUrl: process.env.NUXT_AUTH_ORIGIN ? `${process.env.NUXT_AUTH_ORIGIN}/api/auth` : 'http://localhost:3000/api/auth',
     provider: {
         type: 'authjs',
     },
@@ -37,7 +38,7 @@ export default defineNuxtConfig({
         AUTH0_SCOPE: process.env.AUTH0_SCOPE || 'openid profile email offline_access',
         public: {
             AUTH0_ISSUER_BASE_URL: process.env.AUTH0_ISSUER_BASE_URL,
-            AUTH_ORIGIN: process.env.NUXT_AUTH_ORIGIN,
+            AUTH_ORIGIN: process.env.NUXT_AUTH_ORIGIN || 'http://localhost:3000',
         },
         remotes: {
             remote1: process.env.REMOTE_APP_1_URL || 'http://localhost:3001',

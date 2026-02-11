@@ -27,10 +27,21 @@ export default defineNuxtConfig({
     },
 
     auth: {
+        baseURL: process.env.NUXT_AUTH_ORIGIN || 'http://localhost:3002',
+        provider: {
+            type: 'authjs',
+        },
+        sessionRefresh: {
+            enablePeriodically: false,
+            enableOnWindowFocus: false,
+        },
+        disableServerSideAuth: false,
         enableGlobalAppMiddleware: false,
         globalAppMiddleware: {
             isEnabled: false,
         },
+            baseUrl: process.env.NUXT_AUTH_ORIGIN ? `${process.env.NUXT_AUTH_ORIGIN}/api/auth` : 'http://localhost:3002/api/auth',
+            exclude: ['/auth/logout'],
     },
 
     runtimeConfig: {
@@ -42,7 +53,7 @@ export default defineNuxtConfig({
         AUTH0_SCOPE: process.env.AUTH0_SCOPE || 'openid profile email offline_access',
         public: {
             AUTH0_ISSUER_BASE_URL: process.env.AUTH0_ISSUER_BASE_URL,
-            AUTH_ORIGIN: process.env.NUXT_AUTH_ORIGIN,
+            AUTH_ORIGIN: process.env.NUXT_AUTH_ORIGIN || 'http://localhost:3002',
             hostUrl: process.env.HOST_URL || 'http://localhost:3000',
         },
         remotes: {

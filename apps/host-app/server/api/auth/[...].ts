@@ -9,17 +9,19 @@ interface ICustomSession extends Session {
     expiresAt?: number
 }
 
-const AUTH0_ENCRYPTION_SECRET = process.env.AUTH0_ENCRYPTION_SECRET
-const AUTH0_CLIENT_ID = process.env.AUTH0_CLIENT_ID
-const AUTH0_CLIENT_SECRET = process.env.AUTH0_CLIENT_SECRET
-const AUTH0_ISSUER_BASE_URL = process.env.AUTH0_ISSUER_BASE_URL
-const AUTH0_AUDIENCE = process.env.AUTH0_AUDIENCE
-const SCOPE = process.env.AUTH0_SCOPE
+const config = useRuntimeConfig()
+
+const AUTH0_ENCRYPTION_SECRET = config.AUTH0_ENCRYPTION_SECRET ?? process.env.AUTH0_ENCRYPTION_SECRET
+const AUTH0_CLIENT_ID = config.AUTH0_CLIENT_ID ?? process.env.AUTH0_CLIENT_ID
+const AUTH0_CLIENT_SECRET = config.AUTH0_CLIENT_SECRET ?? process.env.AUTH0_CLIENT_SECRET
+const AUTH0_ISSUER_BASE_URL = config.AUTH0_ISSUER_BASE_URL ?? process.env.AUTH0_ISSUER_BASE_URL
+const AUTH0_AUDIENCE = config.AUTH0_AUDIENCE ?? process.env.AUTH0_AUDIENCE
+const SCOPE = config.AUTH0_SCOPE ?? process.env.AUTH0_SCOPE
 const CHECKS = ['state']
 const AUTH0_RESPONSE_TYPE = 'code'
 
 export default NuxtAuthHandler({
-    debug: false, //!isDeployed,
+    debug: true,
     secret: AUTH0_ENCRYPTION_SECRET as string,
     providers: [
         Auth0Provider.default({
@@ -32,7 +34,7 @@ export default NuxtAuthHandler({
             scope: SCOPE,
             token: {
                 params: {
-                    audience: process.env.AUTH0_AUDIENCE,
+                    audience: AUTH0_AUDIENCE,
                 },
             },
             authorization: {

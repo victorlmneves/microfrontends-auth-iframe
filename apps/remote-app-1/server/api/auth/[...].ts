@@ -9,6 +9,8 @@ interface ICustomSession extends Session {
     expiresAt?: number
 }
 
+const config = useRuntimeConfig()
+
 const AUTH0_ENCRYPTION_SECRET = process.env.AUTH0_ENCRYPTION_SECRET
 const AUTH0_CLIENT_ID = process.env.AUTH0_CLIENT_ID
 const AUTH0_CLIENT_SECRET = process.env.AUTH0_CLIENT_SECRET
