@@ -10,6 +10,6 @@ const isAuthenticated = computed(() => status.value === 'authenticated')
         <p v-else>Not authenticated in Remote 1</p>
 
         <!-- Remote specific content -->
-        <slot />
+        <NuxtPage />
     </div>
 </template>
