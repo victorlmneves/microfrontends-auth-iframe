@@ -1,0 +1,9 @@
+{
+    "name": "shared-auth",
+    "version": "0.0.1",
+    "type": "module",
+    "main": "./composables/useAuthentication.ts",
+    "exports": {
+        "./composables/useAuthentication": "./composables/useAuthentication.ts"
+    }
+}

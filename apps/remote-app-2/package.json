@@ -1,0 +1,21 @@
+{
+    "name": "remote-app-2",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "nuxt dev --port 3002",
+        "build": "nuxt build",
+        "generate": "nuxi generate",
+        "start": "nuxt start"
+    },
+    "dependencies": {
+        "@pinia/nuxt": "0.5.1",
+        "@sidebase/nuxt-auth": "0.9.4",
+        "next-auth": "4.21.1",
+        "nuxt": "3.8.0",
+        "pinia": "2.1.7",
+        "shared-auth": "workspace:*",
+        "vue": "3.5.28",
+        "vue-router": "4.5.0"
+    }
+}
